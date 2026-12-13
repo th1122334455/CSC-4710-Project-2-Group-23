@@ -1,0 +1,82 @@
+/* Append this to the bottom of stylesheet.css (after the stage 1 and 2 additions) */
+
+select {
+  width: 100%;
+  max-width: 400px;
+  padding: 10px;
+  margin-bottom: var(--spacing-md);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  font-size: 16px;
+  background-color: white;
+}
+
+/* greyed buttons for secondary actions (remove, add another) */
+button.secondary {
+  background-color: #7f8c8d;
+}
+button.secondary:hover {
+  background-color: #636e6f;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* one box per room in the request form */
+.room-card {
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+}
+.room-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-sm);
+}
+.room-header button {
+  margin: 0;
+  padding: 6px 10px;
+  font-size: 14px;
+}
+
+/* checkbox next to its text instead of on its own line */
+.field label input[type="checkbox"] {
+  display: inline-block;
+  width: auto;
+  margin: 0 var(--spacing-sm) 0 0;
+}
+
+.photo-row {
+  display: flex;
+  gap: var(--spacing-sm);
+  align-items: flex-start;
+}
+.photo-row button {
+  margin: 0;
+  padding: 10px 12px;
+}
+
+input[type="date"] {
+  padding: 10px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  font-size: 16px;
+  margin-bottom: var(--spacing-sm);
+}
+
+#request-feedback,
+#myrequests-feedback {
+  display: block;
+  margin: var(--spacing-sm) 0;
+  font-size: 14px;
+}
+
+.detail {
+  margin-top: var(--spacing-lg);
+  padding: var(--spacing-md);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+}

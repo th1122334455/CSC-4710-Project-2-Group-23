@@ -1,0 +1,50 @@
+/* Append this to the bottom of stylesheet.css (after the stage 1 additions) */
+
+/* wider page for the product table */
+main.wide {
+  max-width: 1100px;
+}
+
+/* one label + input per line in the product form */
+.field {
+  margin-bottom: var(--spacing-sm);
+}
+.field label {
+  display: block;
+  margin-bottom: 2px;
+}
+.field input {
+  display: block;
+  margin-left: 0;
+  margin-bottom: var(--spacing-sm);
+}
+
+textarea {
+  width: 100%;
+  max-width: 500px;
+  padding: 10px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  font-family: var(--font-family);
+  font-size: 16px;
+}
+
+/* feedback message under the product form */
+#product-feedback {
+  display: block;
+  margin: var(--spacing-sm) 0;
+  font-size: 14px;
+}
+.error   { color: #e74c3c; }
+.success { color: #27ae60; }
+
+/* the Edit/Delete column: undo the italic grey used for the last column of the old table */
+td.actions {
+  font-style: normal;
+  white-space: nowrap;
+}
+td.actions button {
+  padding: 6px 10px;
+  font-size: 14px;
+  margin-bottom: 0;
+}

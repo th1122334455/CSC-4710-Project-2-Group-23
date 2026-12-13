@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="stylesheet.css">
+  <title>Flooring Products</title>
+</head>
+<body>
+  <main class="wide">
+    <h2>Flooring products</h2>
+
+    <div>
+      <h3 id="form-title">Add a product</h3>
+
+      <div class="field"><label>Name:</label>
+        <input type="text" id="p-name"></div>
+      <div class="field"><label>Type:</label>
+        <input type="text" id="p-type" list="type-options"></div>
+      <div class="field"><label>Brand:</label>
+        <input type="text" id="p-brand"></div>
+      <div class="field"><label>Material or style:</label>
+        <input type="text" id="p-material"></div>
+      <div class="field"><label>Color:</label>
+        <input type="text" id="p-color"></div>
+      <div class="field"><label>Unit price ($):</label>
+        <input type="number" id="p-price" min="0" step="0.01"></div>
+      <div class="field"><label>Pricing unit:</label>
+        <input type="text" id="p-unit" list="unit-options"></div>
+      <div class="field"><label>Dimensions (optional):</label>
+        <input type="text" id="p-dimensions" placeholder='e.g. 12" x 24"'></div>
+      <div class="field"><label>Sq ft per box (optional):</label>
+        <input type="number" id="p-coverage" min="0" step="0.01"></div>
+      <div class="field"><label>Description (optional):</label>
+        <textarea id="p-description" rows="3"></textarea></div>
+
+      <datalist id="type-options">
+        <option value="Hardwood">
+        <option value="Engineered wood">
+        <option value="Laminate">
+        <option value="Vinyl plank">
+        <option value="Ceramic tile">
+        <option value="Porcelain tile">
+        <option value="Carpet">
+        <option value="Other">
+      </datalist>
+      <datalist id="unit-options">
+        <option value="sq ft">
+        <option value="box">
+        <option value="piece">
+      </datalist>
+
+      <button id="save-btn">Add product</button>
+      <button id="cancel-btn" hidden>Cancel</button>
+      <label id="product-feedback"></label>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Brand</th>
+          <th>Material</th>
+          <th>Color</th>
+          <th>Price</th>
+          <th>Details</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="product-rows"></tbody>
+    </table>
+
+    <br>
+    <a href="anna.html">Back to dashboard</a>
+  </main>
+<script src="common.js"></script>
+<script src="products.js"></script>
+</body>
+</html>

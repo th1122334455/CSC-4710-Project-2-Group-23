@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="stylesheet.css">
+  <title>My Requests</title>
+</head>
+<body>
+  <main class="wide">
+    <h2>My requests</h2>
+    <label id="myrequests-feedback"></label>
+
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Preferred date</th>
+          <th>Address</th>
+          <th>Budget</th>
+          <th>Area</th>
+          <th>Rooms</th>
+          <th>Photos</th>
+          <th>Status</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="request-rows"></tbody>
+    </table>
+
+    <div id="detail" class="detail" hidden></div>
+
+    <br>
+    <a href="request.html">New request</a>
+    <br>
+    <a href="index.html">Back to home</a>
+  </main>
+<script src="common.js"></script>
+<script src="myrequests.js"></script>
+</body>
+</html>

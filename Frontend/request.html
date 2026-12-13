@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="stylesheet.css">
+  <title>New Flooring Request</title>
+</head>
+<body>
+  <main class="wide">
+    <h2>New flooring request</h2>
+
+    <div>
+      <div class="field"><label>Service address:</label>
+        <input type="text" id="r-address"></div>
+      <div class="field"><label>Preferred installation date:</label>
+        <input type="date" id="r-date"></div>
+      <div class="field"><label>Budget ($):</label>
+        <input type="number" id="r-budget" min="0" step="0.01"></div>
+      <div class="field"><label>Notes (optional):</label>
+        <textarea id="r-notes" rows="3" placeholder="For example: waterproof flooring needed, I have two dogs"></textarea></div>
+    </div>
+
+    <h3>Rooms and areas</h3>
+    <div id="rooms"></div>
+    <button type="button" id="add-room-btn" class="secondary">Add another room</button>
+    <br>
+    <label>Total area: <span id="total-area">0.00</span> sq ft</label>
+
+    <h3>Photos (up to 5)</h3>
+    <div id="photos"></div>
+    <button type="button" id="add-photo-btn" class="secondary">Add a photo</button>
+
+    <datalist id="room-options">
+      <option value="Living room">
+      <option value="Kitchen">
+      <option value="Bedroom">
+      <option value="Bathroom">
+      <option value="Hallway">
+      <option value="Basement">
+      <option value="Stairs">
+    </datalist>
+    <datalist id="pref-options">
+      <option value="Straight installation">
+      <option value="Diagonal tile">
+      <option value="Herringbone">
+    </datalist>
+
+    <br><br>
+    <button id="submit-btn">Submit request</button>
+    <label id="request-feedback"></label>
+
+    <br>
+    <a href="index.html">Back to home</a>
+  </main>
+<script src="common.js"></script>
+<script src="request.js"></script>
+</body>
+</html>

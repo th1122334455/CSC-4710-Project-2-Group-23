@@ -12,8 +12,8 @@ app.use(express.urlencoded({ extended: false }));
 // each area of the site gets its own router file
 app.use('/clients', require('./routes/clients'));
 // later stages will add:
-// app.use('/products', require('./routes/products'));
-// app.use('/requests', require('./routes/requests'));
+app.use('/products', require('./routes/products'));
+app.use('/requests', require('./routes/requests'));
 // app.use('/quotes',   require('./routes/quotes'));
 // app.use('/orders',   require('./routes/orders'));
 // app.use('/bills',    require('./routes/bills'));

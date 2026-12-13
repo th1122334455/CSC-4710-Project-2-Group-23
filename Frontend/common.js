@@ -1,4 +1,5 @@
 // Shared helpers used by every page. Load this BEFORE the page's own script.
+// (Goes in the Frontend folder, next to the .html files.)
 
 const API = 'http://localhost:5050';
 
@@ -35,3 +36,18 @@ function getClient() {
 }
 function setClient(client) { localStorage.setItem('client', JSON.stringify(client)); }
 function signOut() { localStorage.removeItem('client'); }
+
+// Use escapeHtml on any text from the database before putting it inside innerHTML,
+// so characters like < and & display as text instead of breaking the page.
+function escapeHtml(value) {
+    return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+}
+
+// 7.5 or "7.50" -> "$7.50"
+function formatMoney(value) {
+    return '$' + Number(value).toFixed(2);
+}
