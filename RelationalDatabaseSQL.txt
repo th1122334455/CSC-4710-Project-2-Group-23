@@ -9,3 +9,18 @@ creditcard INTEGER NOT NULL,
 number INTEGER,
 email VARCHAR (20) NOT NULL,
 PRIMARY KEY (clientID) )
+
+--Products--
+
+CREATE TABLE Product (
+productID INTEGER NOT NULL,
+name VARCHAR (30) NOT NULL,
+type VARCHAR (30) NOT NULL,
+brand VARCHAR (20) NOT NULL,
+material VARCHAR (30) NOT NULL,
+color VARCHAR (20) NOT NULL,
+unitprice FLOAT NOT NULL,
+unit VARCHAR(20) NOT NULL,
+dimensions VARCHAR(20),
+description TEXT,
+PRIMARY KEY (productID) )
