@@ -21,4 +21,4 @@ CREATE TABLE Users(
 
 Enter the Backend folder in the repository and run npm start.
 
-Finally, go to http://localhost/database_javascript/project1/Frontend/signin.html to access the website.
+http://localhost/database_javascript/project2/CSC-4710-Project-2-Group-23/Frontend/signin.html to access the website.
