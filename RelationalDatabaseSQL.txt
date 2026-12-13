@@ -23,7 +23,7 @@ color VARCHAR (20) NOT NULL,
 unitprice DECIMAL(10,2) NOT NULL,
 unit VARCHAR(20) NOT NULL,
 dimensions VARCHAR(20),
-coverage DECIMAL(8,2)
+coverage DECIMAL(8,2),
 description TEXT,
 PRIMARY KEY (productID) );
 
@@ -85,7 +85,7 @@ CREATE TABLE ProjectRejection (
 rejectionID INTEGER NOT NULL AUTO_INCREMENT,
 explanation TEXT NOT NULL,
 requestID INTEGER NOT NULL,
-UNIQUE (request ID),
+UNIQUE (requestID),
 FOREIGN KEY (requestID) REFERENCES Project(requestID),
 PRIMARY KEY (rejectionID) );
 
@@ -218,7 +218,7 @@ CREATE TABLE DisputeResponse (
 responseID INTEGER NOT NULL AUTO_INCREMENT,
 notes TEXT NOT NULL,
 disputeID INTEGER NOT NULL,
-FOREIGN KEY (disputeID) REFERENCES BillDispute,
+FOREIGN KEY (disputeID) REFERENCES BillDispute(disputeID),
 PRIMARY KEY (responseID) );
 
 
