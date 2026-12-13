@@ -1,1 +1,11 @@
+--Clients-- (NOTE: I don't want to actually enter credit card information for this project, so it will just be an integer.)
 
+CREATE TABLE Client (
+clientID INTEGER NOT NULL,
+address VARCHAR (50) NOT NULL,
+firstname VARCHAR (20) NOT NULL,
+lastname VARCHAR (20) NOT NULL,
+creditcard INTEGER NOT NULL,
+number INTEGER,
+email VARCHAR (20) NOT NULL,
+PRIMARY KEY (clientID) )
