@@ -8,7 +8,7 @@ lastname VARCHAR (20) NOT NULL,
 creditcard INTEGER NOT NULL,
 number INTEGER,
 email VARCHAR (20) NOT NULL,
-PRIMARY KEY (clientID) )
+PRIMARY KEY (clientID) );
 
 --Products--
 
@@ -23,4 +23,51 @@ unitprice FLOAT NOT NULL,
 unit VARCHAR(20) NOT NULL,
 dimensions VARCHAR(20),
 description TEXT,
-PRIMARY KEY (productID) )
+PRIMARY KEY (productID) );
+
+--Project Requests--
+
+CREATE TABLE Project (
+requestID INTEGER NOT NULL,
+preferreddate DATETIME NOT NULL,
+address VARCHAR (50) NOT NULL,
+budget FLOAT NOT NULL,
+totalarea FLOAT,
+notes TEXT,
+clientID INTEGER NOT NULL,
+FOREIGN KEY (clientID) REFERENCES Client,
+PRIMARY KEY (requestID) );
+
+--Photos-- (I don't think uploading photos is in the scope of what I can do for this project right now, so the 'photos' will just be some text. I'm just adding the check to make sure you can only attach up to five.)
+
+CREATE TABLE Photos (
+photoID INTEGER NOT NULL,
+clientID INTEGER NOT NULL,
+requestID INTEGER,
+FOREIGN KEY (clientID) REFERENCES Client,
+FOREIGN KEY (requestID) REFERENCES Project,
+PRIMARY KEY (photoID)
+);
+
+CREATE ASSERTION mostfivephotos
+CHECK NOT EXISTS
+(
+SELECT * FROM Project A
+WHERE 5 < (
+SELECT COUNT(*)
+FROM Photos B
+WHERE B.requestID = A.requestID
+)
+);
+
+--Rooms--
+
+CREATE TABLE Room (
+roomNo INTEGER NOT NULL,
+name VARCHAR (30) NOT NULL,
+size FLOAT NOT NULL,
+installationpreference VARCHAR (100),
+currentflooring VARCHAR (50),
+requestID INTEGER NOT NULL,
+FOREIGN KEY (requestID) REFERENCES Project,
+PRIMARY KEY (roomNo) );
