@@ -34,7 +34,9 @@ address VARCHAR (50) NOT NULL,
 budget FLOAT NOT NULL,
 totalarea FLOAT,
 notes TEXT,
+renegotiatenotes TEXT NULL,
 clientID INTEGER NOT NULL,
+quoteID INTEGER NULL,
 FOREIGN KEY (clientID) REFERENCES Client,
 PRIMARY KEY (requestID) );
 
@@ -71,3 +73,28 @@ currentflooring VARCHAR (50),
 requestID INTEGER NOT NULL,
 FOREIGN KEY (requestID) REFERENCES Project,
 PRIMARY KEY (roomNo) );
+
+--Project Rejections--
+
+CREATE TABLE ProjectRejection (
+rejectionID INTEGER NOT NULL,
+explanation TEXT NOT NULL,
+requestID INTEGER NOT NULL,
+FOREIGN KEY (requestID) REFERENCES Project,
+PRIMARY KEY (rejectionID) );
+
+CREATE TABLE Quote (
+quoteID INTEGER NOT NULL,
+date DATETIME NOT NULL,
+materialcost FLOAT NOT NULL,
+laborcost FLOAT NOT NULL,
+othercosts FLOAT NOT NULL,
+totalprice FLOAT,
+proposeddate DATETIME NOT NULL,
+status VARCHAR (20) NOT NULL,
+notes TEXT,
+FOREIGN KEY (requestID) REFERENCES Project,
+PRIMARY KEY (quoteID) );
+
+ALTER TABLE Project
+  ADD FOREIGN KEY (quoteID) REFERENCES Quote(quoteID);
