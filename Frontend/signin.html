@@ -8,43 +8,42 @@
 </head>
 <body>
   <main>
-      <label>Username:</label>
-      <input type="text" id="user-input">
-     <br>
-      <label>Password:</label>
-      <input type="text" id="pass-input">
+    <h3>Sign in</h3>
+    <label>Email:</label>
+    <input type="text" id="signin-email">
     <br>
-    <button id="sign-in-button">Sign In</button> <br><br>
-
+    <button id="sign-in-button">Sign in</button>
+    <br>
     <label id="sign-in-feedback"></label>
-    
+
     <br><br>
-    <label>If registering, please fill out these fields as well:</label>
+    <h3>New client? Register</h3>
+    <label>First name:</label>
+    <input type="text" id="first-input">
     <br>
-      <label>First Name:</label>
-      <input type="text" id="first-input">
+    <label>Last name:</label>
+    <input type="text" id="last-input">
     <br>
-      <label>Last Name:</label>
-      <input type="text" id="last-input">
-      <br>
-      <br>
-      <label>Age:</label>
-      <input type="number" min="1" max="200" step="1" id="age-input">
-      <br>
-      <label>Salary:</label>
-      <input type="number" min="0" id="salary-input">
-<br><br>
-      <label>Password (again):</label>
-      <input type="text" id="passconfirm-input">
-      <br>
+    <label>Address:</label>
+    <input type="text" id="address-input">
+    <br>
+    <label>Phone number:</label>
+    <input type="text" id="phone-input">
+    <br>
+    <label>Email:</label>
+    <input type="text" id="email-input">
+    <br>
+    <label>Credit card (digits only):</label>
+    <input type="text" id="card-input">
+    <br>
     <button id="register-button">Register</button>
-    <br><br>
-
+    <br>
     <label id="register-feedback"></label>
-    <br><br>
 
-    <a href="index.html">To index</a>
-</main>
+    <br><br>
+    <a href="index.html">Back to home</a>
+  </main>
+<script src="common.js"></script>
 <script src="signin.js"></script>
 </body>
 </html>

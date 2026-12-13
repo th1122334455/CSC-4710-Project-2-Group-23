@@ -1,0 +1,13 @@
+/* Append this to the bottom of your existing stylesheet.css */
+
+/* green text for success messages (the .error state is already red from your existing rules) */
+#sign-in-feedback.success,
+#register-feedback.success {
+  color: #27ae60;
+}
+
+/* the new pages use h2/h3 headings and inputs on separate lines */
+h2, h3 {
+  color: var(--primary-color);
+  margin-top: 0;
+}

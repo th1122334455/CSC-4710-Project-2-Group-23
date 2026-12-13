@@ -1,297 +1,31 @@
-// Backend: application services, accessible by URIs
+// Backend entry point. Run with:  npm start   (listens on http://localhost:5050)
 
-
-const express = require('express')
-const cors = require ('cors')
-const dotenv = require('dotenv')
-dotenv.config()
+const express = require('express');
+const cors = require('cors');
 
 const app = express();
 
-const dbService = require('./dbService');
-
-
 app.use(cors());
-app.use(express.json())
-app.use(express.urlencoded({extended: false}));
+app.use(express.json());
+app.use(express.urlencoded({ extended: false }));
 
-// create
-app.post('/insert', (request, response) => {
-    console.log("app: insert a row.");
-    // console.log(request.body); 
+// each area of the site gets its own router file
+app.use('/clients', require('./routes/clients'));
+// later stages will add:
+// app.use('/products', require('./routes/products'));
+// app.use('/requests', require('./routes/requests'));
+// app.use('/quotes',   require('./routes/quotes'));
+// app.use('/orders',   require('./routes/orders'));
+// app.use('/bills',    require('./routes/bills'));
+// app.use('/anna',     require('./routes/dashboard'));
 
-    const {username, firstname, lastname, password, salary, age} = request.body;
-    const db = dbService.getDbServiceInstance();
-
-    const result = db.insertNewUser(username, firstname, lastname, password, salary, age);
- 
-    // note that result is a promise
-    result 
-    .then(data => response.json({data: data})) // return the newly added row to frontend, which will show it
-   // .then(data => console.log({data: data})) // debug first before return by response
-   .catch(err => console.log(err));
+// Any error thrown inside a route ends up here and is sent back to the page,
+// so the browser shows a message instead of hanging.
+app.use((err, req, res, next) => {
+    console.log(err);
+    res.status(500).json({ error: err.message });
 });
 
-
-
-
-// read 
-app.get('/getAll', (request, response) => {
-    
-    const db = dbService.getDbServiceInstance();
-
-    
-    const result =  db.getAllData(); // call a DB function
-
-    result
-    .then(data => response.json({data: data}))
-    .catch(err => console.log(err));
+app.listen(5050, () => {
+    console.log('Listening on port 5050.');
 });
-
-
-app.get('/search/:name', (request, response) => { // we can debug by URL
-    
-    const {name} = request.params;
-    
-    console.log(name);
-
-    const db = dbService.getDbServiceInstance();
-
-    let result;
-    if(name === "all") // in case we want to search all
-       result = db.getAllData()
-    else 
-       result =  db.searchByName(name); // call a DB function
-
-    result
-    .then(data => response.json({data: data}))
-    .catch(err => console.log(err));
-});
-
-app.get('/searchfirstname/:name', (request, response) => { // we can debug by URL
-    
-    const {name} = request.params;
-    
-    console.log(name);
-
-    const db = dbService.getDbServiceInstance();
-
-    let result =  db.searchByFirstName(name); // call a DB function
-
-    result
-    .then(data => response.json({data: data}))
-    .catch(err => console.log(err));
-});
-
-app.get('/searchlastname/:name', (request, response) => { // we can debug by URL
-    
-    const {name} = request.params;
-    
-    console.log(name);
-
-    const db = dbService.getDbServiceInstance();
-
-    let result =  db.searchByLastName(name); // call a DB function
-
-    result
-    .then(data => response.json({data: data}))
-    .catch(err => console.log(err));
-});
-
-app.get('/searchafter/:name', (request, response) => { // we can debug by URL
-    
-    const {name} = request.params;
-    
-    console.log(name);
-
-    const db = dbService.getDbServiceInstance();
-
-    let result =  db.searchRegisteredAfter(name); // call a DB function
-
-    result
-    .then(data => response.json({data: data}))
-    .catch(err => console.log(err));
-});
-
-app.get('/searchsame/:name', (request, response) => { // we can debug by URL
-    
-    const {name} = request.params;
-    
-    console.log(name);
-
-    const db = dbService.getDbServiceInstance();
-
-    let result =  db.searchRegisteredSame(name); // call a DB function
-
-    result
-    .then(data => response.json({data: data}))
-    .catch(err => console.log(err));
-});
-
-app.get('/searchtoday', (request, response) => { // we can debug by URL
-    
-    const {} = request.params;
-    
-    console.log("today");
-
-    const db = dbService.getDbServiceInstance();
-
-    let result =  db.searchRegisteredToday(); // call a DB function
-
-    result
-    .then(data => response.json({data: data}))
-    .catch(err => console.log(err));
-});
-
-app.get('/searchnever', (request, response) => { // we can debug by URL
-    
-    const {} = request.params;
-    
-    console.log("never");
-
-    const db = dbService.getDbServiceInstance();
-
-    let result =  db.searchNeverSigned(); // call a DB function
-
-    result
-    .then(data => response.json({data: data}))
-    .catch(err => console.log(err));
-});
-
-
-
-app.get('/userpasssearch/:name/:pass', (request, response) => { // we can debug by URL
-    
-    const {name, pass} = request.params;
-    
-    console.log(name);
-
-    const db = dbService.getDbServiceInstance();
-
-    let result =  db.searchByNameAndPass(name, pass); // call a DB function
-
-    result
-    .then(data => response.json({data: data}))
-    .catch(err => console.log(err));
-});
-
-app.get('/searchsalary/:low/:high', (request, response) => { // we can debug by URL
-    
-    const {low, high} = request.params;
-    
-    console.log(low);
-
-    const db = dbService.getDbServiceInstance();
-
-    let result =  db.searchBySalary(Number(low), Number(high)); // call a DB function
-
-    result
-    .then(data => response.json({data: data}))
-    .catch(err => console.log(err));
-});
-
-app.get('/searchage/:low/:high', (request, response) => { // we can debug by URL
-    
-    const {low, high} = request.params;
-    
-    console.log(low);
-
-    const db = dbService.getDbServiceInstance();
-
-    let result =  db.searchByAge(Number(low), Number(high)); // call a DB function
-
-    result
-    .then(data => response.json({data: data}))
-    .catch(err => console.log(err));
-});
-
-app.get('/updatedate/:name/:pass', (request, response) => { // we can debug by URL
-    
-    const {name, pass} = request.params;
-    
-    console.log(name);
-
-    const db = dbService.getDbServiceInstance();
-
-    let result =  db.updateSignInDate(name); // call a DB function
-
-    result
-    .then(data => response.json({data: data}))
-    .catch(err => console.log(err));
-});
-
-
-// update
-app.patch('/update', 
-     (request, response) => {
-          console.log("app: update is called");
-          //console.log(request.body);
-          const{id, name} = request.body;
-          console.log(id);
-          console.log(name);
-          const db = dbService.getDbServiceInstance();
-
-          const result = db.updateNameById(id, name);
-
-          result.then(data => response.json({success: true}))
-          .catch(err => console.log(err)); 
-
-     }
-);
-
-// delete service
-app.delete('/delete/:id', 
-     (request, response) => {     
-        const {id} = request.params;
-        console.log("delete");
-        console.log(id);
-        const db = dbService.getDbServiceInstance();
-
-        const result = db.deleteRowById(id);
-
-        result.then(data => response.json({success: true}))
-        .catch(err => console.log(err));
-     }
-)   
-
-// debug function, will be deleted later
-app.post('/debug', (request, response) => {
-    // console.log(request.body); 
-
-    const {debug} = request.body;
-    console.log(debug);
-
-    return response.json({success: true});
-});   
-
-// debug function: use http://localhost:5050/testdb to try a DB function
-// should be deleted finally
-app.get('/testdb', (request, response) => {
-    
-    const db = dbService.getDbServiceInstance();
-
-    
-    const result =  db.deleteById("14"); // call a DB function here, change it to the one you want
-
-    result
-    .then(data => response.json({data: data}))
-    .catch(err => console.log(err));
-});
-
-
-// set up the web server listener
-// if we use .env to configure
-/*
-app.listen(process.env.PORT, 
-    () => {
-        console.log("I am listening on the configured port " + process.env.PORT)
-    }
-);
-*/
-
-// if we configure here directly
-app.listen(5050, 
-    () => {
-        console.log("I am listening on the fixed port 5050.")
-    }
-);
