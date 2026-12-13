@@ -83,6 +83,8 @@ requestID INTEGER NOT NULL,
 FOREIGN KEY (requestID) REFERENCES Project,
 PRIMARY KEY (rejectionID) );
 
+--Quotes--
+
 CREATE TABLE Quote (
 quoteID INTEGER NOT NULL,
 date DATETIME NOT NULL,
@@ -98,3 +100,63 @@ PRIMARY KEY (quoteID) );
 
 ALTER TABLE Project
   ADD FOREIGN KEY (quoteID) REFERENCES Quote(quoteID);
+
+--Orders--
+
+CREATE TABLE Order (
+orderID INTEGER NOT NULL,
+status VARCHAR (20) NOT NULL,
+scheduledtime DATETIME NOT NULL,
+price FLOAT NOT NULL,
+materialamounts TEXT NOT NULL,
+clientID INTEGER NOT NULL,
+quoteID INTEGER NOT NULL,
+actualdate DATETIME,
+completiondate DATETIME,
+materialsused TEXT,
+notes TEXT,
+FOREIGN KEY (clientID) REFERENCES Client,
+FOREIGN KEY (quoteID) REFERENCES Quote,
+PRIMARY KEY (orderID) );
+
+--Bills--
+
+CREATE TABLE Bill (
+billID INTEGER NOT NULL,
+status VARCHAR (20) NOT NULL,
+totalcost FLOAT,
+orderID INTEGER NOT NULL,
+due DATETIME NOT NULL,
+responseID INTEGER NULL,
+FOREIGN KEY (orderID) REFERENCES Order,
+PRIMARY KEY (billID)
+);
+
+
+CREATE TABLE CostChange (
+costID INTEGER NOT NULL,
+reason TEXT NOT NULL,
+changeamount FLOAT NOT NULL,
+billID INTEGER NOT NULL,
+FOREIGN KEY (billID) REFERENCES Bill,
+PRIMARY KEY (costID) );
+
+--Bill Disputes and Responses--
+
+CREATE TABLE BillDispute (
+disputeID INTEGER NOT NULL,
+notes TEXT NOT NULL,
+billID INTEGER NOT NULL,
+FOREIGN KEY (billID) REFERENCES (Bill),
+PRIMARY KEY (disputeID) );
+
+CREATE TABLE DisputeResponse (
+responseID INTEGER NOT NULL,
+notes TEXT NOT NULL,
+disputeID INTEGER NOT NULL,
+FOREIGN KEY (disputeID) REFERENCES BillDispute,
+PRIMARY KEY (responseID) );
+
+
+ALTER TABLE Bill
+  ADD FOREIGN KEY (responseID) REFERENCES DisputeResposne(responseID);
