@@ -5,9 +5,9 @@ clientID INTEGER NOT NULL,
 address VARCHAR (50) NOT NULL,
 firstname VARCHAR (20) NOT NULL,
 lastname VARCHAR (20) NOT NULL,
-creditcard INTEGER NOT NULL,
-number INTEGER,
-email VARCHAR (20) NOT NULL,
+creditcard BIGINT NOT NULL,
+phonenumber VARCHAR (15),
+email VARCHAR (50) NOT NULL,
 PRIMARY KEY (clientID) );
 
 --Products--
@@ -46,6 +46,7 @@ CREATE TABLE Photos (
 photoID INTEGER NOT NULL,
 clientID INTEGER NOT NULL,
 requestID INTEGER,
+photodata TEXT,
 FOREIGN KEY (clientID) REFERENCES Client,
 FOREIGN KEY (requestID) REFERENCES Project,
 PRIMARY KEY (photoID)
@@ -95,6 +96,7 @@ totalprice FLOAT,
 proposeddate DATETIME NOT NULL,
 status VARCHAR (20) NOT NULL,
 notes TEXT,
+requestID INTEGER NOT NULL,
 FOREIGN KEY (requestID) REFERENCES Project,
 PRIMARY KEY (quoteID) );
 
@@ -103,7 +105,7 @@ ALTER TABLE Project
 
 --Orders--
 
-CREATE TABLE Order (
+CREATE TABLE ProjectOrder (
 orderID INTEGER NOT NULL,
 status VARCHAR (20) NOT NULL,
 scheduledtime DATETIME NOT NULL,
@@ -128,7 +130,7 @@ totalcost FLOAT,
 orderID INTEGER NOT NULL,
 due DATETIME NOT NULL,
 responseID INTEGER NULL,
-FOREIGN KEY (orderID) REFERENCES Order,
+FOREIGN KEY (orderID) REFERENCES ProjectOrder,
 PRIMARY KEY (billID)
 );
 
@@ -138,7 +140,7 @@ costID INTEGER NOT NULL,
 reason TEXT NOT NULL,
 changeamount FLOAT NOT NULL,
 billID INTEGER NOT NULL,
-FOREIGN KEY (billID) REFERENCES Bill,
+FOREIGN KEY (billID) REFERENCES Bill(billID),
 PRIMARY KEY (costID) );
 
 --Bill Disputes and Responses--
@@ -147,7 +149,7 @@ CREATE TABLE BillDispute (
 disputeID INTEGER NOT NULL,
 notes TEXT NOT NULL,
 billID INTEGER NOT NULL,
-FOREIGN KEY (billID) REFERENCES (Bill),
+FOREIGN KEY (billID) REFERENCES Bill,
 PRIMARY KEY (disputeID) );
 
 CREATE TABLE DisputeResponse (
@@ -159,4 +161,4 @@ PRIMARY KEY (responseID) );
 
 
 ALTER TABLE Bill
-  ADD FOREIGN KEY (responseID) REFERENCES DisputeResposne(responseID);
+  ADD FOREIGN KEY (responseID) REFERENCES DisputeResponse(responseID);
