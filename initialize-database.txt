@@ -1,0 +1,196 @@
+--Below is the command to initialize the database.--
+
+CREATE TABLE Client (
+clientID INTEGER NOT NULL AUTO_INCREMENT,
+address VARCHAR (50) NOT NULL,
+firstname VARCHAR (20) NOT NULL,
+lastname VARCHAR (20) NOT NULL,
+creditcard BIGINT NOT NULL,
+phonenumber VARCHAR (15),
+email VARCHAR (50) NOT NULL,
+UNIQUE (email),
+PRIMARY KEY (clientID) );
+
+CREATE TABLE Product (
+productID INTEGER NOT NULL AUTO_INCREMENT,
+name VARCHAR (30) NOT NULL,
+type VARCHAR (30) NOT NULL,
+brand VARCHAR (20) NOT NULL,
+material VARCHAR (30) NOT NULL,
+color VARCHAR (20) NOT NULL,
+unitprice DECIMAL(10,2) NOT NULL,
+unit VARCHAR(20) NOT NULL,
+dimensions VARCHAR(20),
+coverage DECIMAL(8,2),
+description TEXT,
+PRIMARY KEY (productID) );
+
+CREATE TABLE Project (
+requestID INTEGER NOT NULL AUTO_INCREMENT,
+preferreddate DATETIME NOT NULL,
+address VARCHAR (50) NOT NULL,
+budget DECIMAL(10,2) NOT NULL,
+totalarea DECIMAL(10,2),
+notes TEXT,
+clientID INTEGER NOT NULL,
+quoteID INTEGER NULL,
+FOREIGN KEY (clientID) REFERENCES Client(clientID),
+PRIMARY KEY (requestID) );
+
+CREATE TABLE Photos (
+photoID INTEGER NOT NULL AUTO_INCREMENT,
+clientID INTEGER NOT NULL,
+requestID INTEGER,
+photodata TEXT,
+FOREIGN KEY (clientID) REFERENCES Client(clientID),
+FOREIGN KEY (requestID) REFERENCES Project(requestID),
+PRIMARY KEY (photoID)
+);
+
+CREATE TABLE Room (
+roomNo INTEGER NOT NULL AUTO_INCREMENT,
+needsremoval BOOLEAN NOT NULL,
+name VARCHAR (30) NOT NULL,
+size DECIMAL(10,2) NOT NULL,
+installationpreference VARCHAR (100),
+currentflooring VARCHAR (50),
+requestID INTEGER NOT NULL,
+productID INTEGER NOT NULL,
+FOREIGN KEY (requestID) REFERENCES Project(requestID),
+FOREIGN KEY (productID) REFERENCES Product(productID),
+PRIMARY KEY (roomNo) );
+
+CREATE TABLE ProjectRejection (
+rejectionID INTEGER NOT NULL AUTO_INCREMENT,
+explanation TEXT NOT NULL,
+requestID INTEGER NOT NULL,
+UNIQUE (requestID),
+FOREIGN KEY (requestID) REFERENCES Project(requestID),
+PRIMARY KEY (rejectionID) );
+
+CREATE TABLE Quote (
+quoteID INTEGER NOT NULL AUTO_INCREMENT,
+lastquoteID INTEGER NULL,
+date DATETIME NOT NULL,
+materialcost DECIMAL(10,2) NOT NULL,
+laborcost DECIMAL(10,2) NOT NULL,
+othercosts DECIMAL(10,2) NOT NULL DEFAULT 0,
+totalprice DECIMAL(10,2) NOT NULL,
+proposeddate DATETIME NOT NULL,
+status VARCHAR (20) NOT NULL,
+notes TEXT,
+requestID INTEGER NOT NULL,
+FOREIGN KEY (lastquoteID) REFERENCES Quote(quoteID),
+FOREIGN KEY (requestID) REFERENCES Project(requestID),
+PRIMARY KEY (quoteID) );
+
+ALTER TABLE Project
+  ADD FOREIGN KEY (quoteID) REFERENCES Quote(quoteID);
+
+CREATE TABLE QuoteItem (
+  itemID INTEGER NOT NULL AUTO_INCREMENT,
+  quoteID INTEGER NOT NULL,
+  roomNo INTEGER NULL,
+  productID INTEGER NULL, 
+  itemtype VARCHAR(20) NOT NULL,
+  originalquantity DECIMAL(10,2), 
+  wastepercent DECIMAL(5,2) NOT NULL,
+  quantity DECIMAL(10,2) NOT NULL, 
+  unitprice DECIMAL(10,2) NOT NULL,
+  amount DECIMAL(10,2) NOT NULL,
+  description VARCHAR(100),
+  PRIMARY KEY (itemID),
+  FOREIGN KEY (quoteID) REFERENCES Quote(quoteID),
+  FOREIGN KEY (roomNo) REFERENCES Room(roomNo),
+  FOREIGN KEY (productID) REFERENCES Product(productID)
+  );
+
+  CREATE TABLE CounterProposal (
+  counterID INTEGER NOT NULL AUTO_INCREMENT,
+  quoteID INTEGER NOT NULL,
+  notes TEXT NOT NULL,
+  newbudget DECIMAL(10,2),
+  newdate DATETIME,
+  PRIMARY KEY (counterID),
+  FOREIGN KEY (quoteID) REFERENCES Quote(quoteID)
+  );
+
+  CREATE TABLE ProjectOrder (
+orderID INTEGER NOT NULL AUTO_INCREMENT,
+status VARCHAR (20) NOT NULL,
+scheduledtime DATETIME NOT NULL,
+price DECIMAL(10,2) NOT NULL,
+createddate DATETIME NOT NULL,
+clientID INTEGER NOT NULL,
+quoteID INTEGER NOT NULL,
+actualdate DATETIME,
+completiondate DATETIME,
+notes TEXT,
+FOREIGN KEY (clientID) REFERENCES Client(clientID),
+FOREIGN KEY (quoteID) REFERENCES Quote(quoteID),
+PRIMARY KEY (orderID) );
+
+CREATE TABLE OrderItem (
+  orderID INTEGER NOT NULL,
+  roomNo INTEGER NOT NULL,
+  productID INTEGER NOT NULL,
+  amount DECIMAL(10,2) NOT NULL,
+  actualamount DECIMAL(10,2),
+  PRIMARY KEY (orderID, roomNo, productID),
+  FOREIGN KEY (orderID) REFERENCES ProjectOrder(orderID),
+  FOREIGN KEY (roomNo) REFERENCES Room(roomNo),
+  FOREIGN KEY (productID) REFERENCES Product(productID)
+);
+
+CREATE TABLE Bill (
+billID INTEGER NOT NULL AUTO_INCREMENT,
+lastbillID INTEGER NULL,
+status VARCHAR (20) NOT NULL,
+date DATETIME NOT NULL,
+totalcost DECIMAL(10,2),
+orderID INTEGER NOT NULL,
+due DATETIME NOT NULL,
+responseID INTEGER NULL,
+FOREIGN KEY (orderID) REFERENCES ProjectOrder(orderID),
+FOREIGN KEY (lastbillID) REFERENCES Bill(billID),
+PRIMARY KEY (billID)
+);
+
+
+CREATE TABLE CostChange (
+costID INTEGER NOT NULL AUTO_INCREMENT,
+reason TEXT NOT NULL,
+changeamount DECIMAL(10,2) NOT NULL,
+billID INTEGER NOT NULL,
+FOREIGN KEY (billID) REFERENCES Bill(billID),
+PRIMARY KEY (costID) );
+
+CREATE TABLE Payment (
+  paymentID INTEGER NOT NULL AUTO_INCREMENT,
+  billID INTEGER NOT NULL,
+  clientID INTEGER NOT NULL,
+  amount DECIMAL(10,2) NOT NULL,
+  paydate DATETIME NOT NULL,
+  PRIMARY KEY (paymentID),
+  UNIQUE (billID),
+  FOREIGN KEY (billID) REFERENCES Bill(billID),
+  FOREIGN KEY (clientID) REFERENCES Client(clientID)
+);
+
+CREATE TABLE BillDispute (
+disputeID INTEGER NOT NULL AUTO_INCREMENT,
+notes TEXT NOT NULL,
+billID INTEGER NOT NULL,
+FOREIGN KEY (billID) REFERENCES Bill(billID),
+PRIMARY KEY (disputeID) );
+
+CREATE TABLE DisputeResponse (
+responseID INTEGER NOT NULL AUTO_INCREMENT,
+notes TEXT NOT NULL,
+disputeID INTEGER NOT NULL,
+FOREIGN KEY (disputeID) REFERENCES BillDispute(disputeID),
+PRIMARY KEY (responseID) );
+
+
+ALTER TABLE Bill
+  ADD FOREIGN KEY (responseID) REFERENCES DisputeResponse(responseID);
