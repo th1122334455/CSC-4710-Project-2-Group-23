@@ -416,3 +416,34 @@ td input.x-desc {
   max-width: 100%;
 }
 
+/* Append this to the bottom of stylesheet.css (after the earlier additions) */
+
+#report-buttons button {
+  margin-bottom: var(--spacing-sm);
+}
+
+#report-feedback {
+  display: block;
+  margin: var(--spacing-sm) 0;
+  font-size: 14px;
+}
+
+#report-result {
+  margin-top: var(--spacing-md);
+}
+
+details {
+  margin-top: var(--spacing-md);
+}
+summary {
+  cursor: pointer;
+  color: var(--secondary-color);
+  font-weight: 500;
+}
+pre {
+  background-color: #f1f3f5;
+  padding: var(--spacing-md);
+  border-radius: var(--border-radius);
+  overflow-x: auto;
+  font-size: 13px;
+}

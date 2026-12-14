@@ -91,7 +91,7 @@ async function showDetail(id) {
             html += '<p>Your counterproposal was sent. Anna will reply with a new quote.</p>';
         } else if (state === 'accepted' && d.order) {
             html += `<p class="success">You accepted the quote. Order #${d.order.orderID} is ${escapeHtml(d.order.status)}, ` +
-                    `scheduled for ${formatDate(d.order.scheduledtime)}, price ${formatMoney(d.order.price)}.</p>`;
+                    `scheduled for ${formatDate(d.order.scheduledtime)}, price ${formatMoney(d.order.price)}. <a href="mybills.html">View orders and bills</a></p>`;
         } else if (state === 'rejected') {
             html += '<p>You rejected the latest quote.</p>';
         } else if (state === 'canceled') {

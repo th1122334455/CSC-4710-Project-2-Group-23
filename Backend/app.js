@@ -15,9 +15,10 @@ app.use('/clients', require('./routes/clients'));
 app.use('/products', require('./routes/products'));
 app.use('/requests', require('./routes/requests'));
 app.use('/quotes', require('./routes/quotes'));
-// app.use('/orders',   require('./routes/orders'));
-// app.use('/bills',    require('./routes/bills'));
+app.use('/orders',   require('./routes/orders'));
+app.use('/bills',    require('./routes/bills'));
 app.use('/anna', require('./routes/anna'));
+app.use('/reports', require('./routes/reports'));
 
 // Any error thrown inside a route ends up here and is sent back to the page,
 // so the browser shows a message instead of hanging.

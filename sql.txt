@@ -1,3 +1,161 @@
 --STATEMENTS USED FOR THE QUERIES--
 
 --1
+
+SELECT c.clientID, c.firstname, c.lastname,
+       COUNT(DISTINCT o.orderID) AS completed_projects,
+       SUM(p.amount) AS total_paid
+FROM Client c, ProjectOrder o, Bill b, Payment p
+WHERE o.clientID = c.clientID
+  AND b.orderID = o.orderID
+  AND p.billID = b.billID
+  AND o.status = 'completed'
+GROUP BY c.clientID, c.firstname, c.lastname
+ORDER BY total_paid DESC
+
+--2
+
+
+SELECT c.clientID, c.firstname, c.lastname, c.email,
+       COUNT(pr.requestID) AS requests_submitted
+FROM Client c, Project pr
+WHERE pr.clientID = c.clientID
+  AND c.clientID NOT IN (SELECT pr2.clientID
+                         FROM Project pr2, Quote q
+                         WHERE q.requestID = pr2.requestID
+                           AND q.status = 'accepted')
+GROUP BY c.clientID, c.firstname, c.lastname, c.email
+HAVING COUNT(pr.requestID) >= 3
+ORDER BY requests_submitted DESC
+
+--3
+
+
+SELECT o.orderID, c.firstname, c.lastname, pr.requestID, pr.address,
+       o.createddate AS accepted_date,
+       q.totalprice AS quoted_amount,
+       o.scheduledtime AS scheduled_installation
+FROM ProjectOrder o, Quote q, Project pr, Client c
+WHERE q.quoteID = o.quoteID
+  AND pr.requestID = q.requestID
+  AND c.clientID = o.clientID
+  AND q.status = 'accepted'
+  AND YEAR(o.createddate) = ?
+  AND MONTH(o.createddate) = ?
+ORDER BY o.createddate
+
+--4
+
+
+SELECT c.clientID, c.firstname, c.lastname, c.email, c.phonenumber
+FROM Client c
+WHERE c.clientID NOT IN (SELECT pr.clientID FROM Project pr)
+ORDER BY c.clientID
+
+--5
+
+
+SELECT c.firstname, c.lastname, pr.requestID, o.orderID,
+       pr.totalarea AS total_sqft,
+       o.completiondate,
+       o.price AS total_price
+FROM ProjectOrder o, Quote q, Project pr, Client c
+WHERE q.quoteID = o.quoteID
+  AND pr.requestID = q.requestID
+  AND c.clientID = o.clientID
+  AND o.status = 'completed'
+  AND pr.totalarea = (SELECT MAX(pr2.totalarea)
+                      FROM ProjectOrder o2, Quote q2, Project pr2
+                      WHERE q2.quoteID = o2.quoteID
+                        AND pr2.requestID = q2.requestID
+                        AND o2.status = 'completed')
+
+--6
+
+
+SELECT p.productID, p.name, p.type, p.brand,
+       (SELECT COALESCE(SUM(oi.actualamount), 0)
+        FROM OrderItem oi, ProjectOrder o
+        WHERE oi.productID = p.productID
+          AND o.orderID = oi.orderID
+          AND o.status = 'completed') AS total_installed
+FROM Product p
+ORDER BY total_installed DESC
+
+--7
+
+
+SELECT c.firstname, c.lastname, o.orderID, p.name AS product,
+       SUM(oi.amount) AS estimated_qty,
+       SUM(oi.actualamount) AS actual_qty,
+       ROUND((SUM(oi.actualamount) - SUM(oi.amount)) / SUM(oi.amount) * 100, 2) AS percent_difference,
+       ROUND(SUM((oi.actualamount - oi.amount) * qi.unitprice), 2) AS additional_material_cost
+FROM OrderItem oi, ProjectOrder o, Client c, Product p, QuoteItem qi
+WHERE oi.orderID = o.orderID
+  AND c.clientID = o.clientID
+  AND p.productID = oi.productID
+  AND qi.quoteID = o.quoteID
+  AND qi.roomNo = oi.roomNo
+  AND qi.productID = oi.productID
+  AND qi.itemtype = 'material'
+  AND o.status = 'completed'
+GROUP BY c.clientID, c.firstname, c.lastname, o.orderID, p.productID, p.name
+HAVING SUM(oi.actualamount) >= 1.10 * SUM(oi.amount)
+ORDER BY percent_difference DESC
+
+--8
+
+
+SELECT c.firstname, c.lastname, b.billID,
+       b.date AS bill_date,
+       b.totalcost AS amount_due,
+       DATEDIFF(NOW(), b.date) AS days_outstanding
+FROM Client c, ProjectOrder o, Bill b
+WHERE o.clientID = c.clientID
+  AND b.orderID = o.orderID
+  AND b.status IN ('unpaid', 'disputed')
+  AND DATEDIFF(NOW(), b.date) > 7
+ORDER BY days_outstanding DESC
+
+--9
+
+SELECT c.clientID, c.firstname, c.lastname,
+       COUNT(b.billID) AS overdue_bills
+FROM Client c, ProjectOrder o, Bill b
+WHERE o.clientID = c.clientID
+  AND b.orderID = o.orderID
+  AND ( (b.status IN ('unpaid', 'disputed') AND b.due < NOW())
+        OR (b.status = 'paid'
+            AND (SELECT p.paydate FROM Payment p WHERE p.billID = b.billID) > b.due) )
+  AND c.clientID NOT IN (SELECT o2.clientID
+                         FROM ProjectOrder o2, Bill b2, Payment p2
+                         WHERE b2.orderID = o2.orderID
+                           AND p2.billID = b2.billID
+                           AND p2.paydate > b2.due
+                           AND p2.paydate <= DATE_ADD(b2.due, INTERVAL 7 DAY))
+GROUP BY c.clientID, c.firstname, c.lastname
+HAVING COUNT(b.billID) >= 2
+ORDER BY overdue_bills DESC
+
+--10
+
+
+SELECT c.clientID, c.firstname, c.lastname,
+       COUNT(b.billID) AS number_of_bills,
+       SUM(p.amount) AS total_paid,
+       ROUND(AVG(TIMESTAMPDIFF(MINUTE, b.date, p.paydate)) / 60, 2) AS avg_hours_to_pay
+FROM Client c, ProjectOrder o, Bill b, Payment p
+WHERE o.clientID = c.clientID
+  AND b.orderID = o.orderID
+  AND p.billID = b.billID
+  AND c.clientID NOT IN (SELECT o2.clientID
+                         FROM ProjectOrder o2, Bill b2
+                         WHERE b2.orderID = o2.orderID
+                           AND b2.status IN ('unpaid', 'disputed'))
+  AND c.clientID NOT IN (SELECT o3.clientID
+                         FROM ProjectOrder o3, Bill b3, Payment p3
+                         WHERE b3.orderID = o3.orderID
+                           AND p3.billID = b3.billID
+                           AND TIMESTAMPDIFF(SECOND, b3.date, p3.paydate) > 86400)
+GROUP BY c.clientID, c.firstname, c.lastname
+ORDER BY avg_hours_to_pay

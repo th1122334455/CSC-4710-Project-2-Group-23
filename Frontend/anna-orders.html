@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="stylesheet.css">
+  <title>Orders and Billing</title>
+</head>
+<body>
+  <main class="wide">
+    <h2>Orders and billing</h2>
+    <label id="orders-feedback"></label>
+
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Client</th>
+          <th>Address</th>
+          <th>Scheduled</th>
+          <th>Price</th>
+          <th>Order status</th>
+          <th>Billing</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="order-rows"></tbody>
+    </table>
+
+    <div id="detail" class="detail" hidden></div>
+
+    <datalist id="reason-options">
+      <option value="Additional flooring material">
+      <option value="Unexpected subfloor repair">
+      <option value="Additional labor">
+      <option value="Customer-requested upgrade">
+      <option value="Discount">
+      <option value="Credit">
+    </datalist>
+
+    <br>
+    <a href="anna.html">Back to dashboard</a>
+  </main>
+<script src="common.js"></script>
+<script src="quoteview.js"></script>
+<script src="billview.js"></script>
+<script src="anna-orders.js"></script>
+</body>
+</html>
