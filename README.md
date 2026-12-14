@@ -1,24 +1,24 @@
-Project 1 for CSC 4710
-Group 23
+# Project 2 - CSC 4710 <br>
+## Group 23
 Members: Thomas Errico-Seaman, Abubakar Babatunde
 
--WHAT IS NEEDED TO RUN THE CODE-
-In Xampp, run Apache and MySQL, and create a new database titled 'project1db'.
+## What is needed to run the code
+1. In Xampp, run Apache and MySQL, and create a new database titled 'project1db'.
 
-Use this SQL code to create the Users table in the project1db database:
+2. Use this SQL code to create the Users table in the project1db database:<br><br>
+CREATE TABLE Users( <br>
+   username VARCHAR(50) primary key,<br>
+   password VARCHAR(50),<br>
+   firstname VARCHAR(50),<br>
+   lastname VARCHAR(50),<br>
+   salary FLOAT,<br>
+   age INTEGER,<br>
+   registerday DATE,<br>
+   signintime DATETIME<br>
+) <br>
 
-CREATE TABLE Users(
-   username VARCHAR(50) primary key,
-   password VARCHAR(50),
-   firstname VARCHAR(50),
-   lastname VARCHAR(50),
-   salary FLOAT,
-   age INTEGER,
-   registerday DATE,
-   signintime DATETIME
-) 
 
+3. Enter the Backend folder in the repository and run npm start.
 
-Enter the Backend folder in the repository and run npm start.
-
-http://localhost/database_javascript/project2/CSC-4710-Project-2-Group-23/Frontend/signin.html to access the website.
+## To access the website
+Enter this URL into a browser: http://localhost/database_javascript/project2/CSC-4710-Project-2-Group-23/Frontend/signin.html
