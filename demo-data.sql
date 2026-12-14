@@ -161,12 +161,6 @@ INSERT INTO Bill (billID, lastbillID, status, date, totalcost, orderID, due, res
   (9007, NULL, 'unpaid', DATE_SUB(NOW(), INTERVAL 408 HOUR), 629.00, 9007, DATE_SUB(NOW(), INTERVAL 72 HOUR), NULL),
   (9008, NULL, 'superseded', DATE_SUB(NOW(), INTERVAL 528 HOUR), 1332.10, 9008, DATE_SUB(NOW(), INTERVAL 192 HOUR), NULL);
 
-INSERT INTO CostChange (costID, reason, changeamount, billID) VALUES
-  (9001, 'Additional flooring material (70 sq ft)', 525.00, 9001),
-  (9002, 'Additional labor', 150.00, 9008),
-  (9003, 'Additional labor', 150.00, 9009),
-  (9004, 'Labor charge removed after dispute', -150.00, 9009);
-
 INSERT INTO BillDispute (disputeID, notes, billID) VALUES
   (9001, 'The additional labor charge was never approved.', 9008);
 
