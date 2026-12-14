@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="stylesheet.css">
+  <title>Requests and Quotes</title>
+</head>
+<body>
+  <main class="wide">
+    <h2>Requests and quotes</h2>
+    <label id="anna-feedback"></label>
+
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Client</th>
+          <th>Address</th>
+          <th>Preferred date</th>
+          <th>Area</th>
+          <th>Budget</th>
+          <th>Status</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="request-rows"></tbody>
+    </table>
+
+    <div id="detail" class="detail" hidden></div>
+
+    <br>
+    <a href="anna.html">Back to dashboard</a>
+  </main>
+<script src="common.js"></script>
+<script src="quoteview.js"></script>
+<script src="anna-requests.js"></script>
+</body>
+</html>

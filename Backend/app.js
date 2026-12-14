@@ -14,16 +14,16 @@ app.use('/clients', require('./routes/clients'));
 // later stages will add:
 app.use('/products', require('./routes/products'));
 app.use('/requests', require('./routes/requests'));
-// app.use('/quotes',   require('./routes/quotes'));
+app.use('/quotes', require('./routes/quotes'));
 // app.use('/orders',   require('./routes/orders'));
 // app.use('/bills',    require('./routes/bills'));
-// app.use('/anna',     require('./routes/dashboard'));
+app.use('/anna', require('./routes/anna'));
 
 // Any error thrown inside a route ends up here and is sent back to the page,
 // so the browser shows a message instead of hanging.
 app.use((err, req, res, next) => {
     console.log(err);
-    res.status(500).json({ error: err.message });
+    res.status(err.status || 500).json({ error: err.message });
 });
 
 app.listen(5050, () => {

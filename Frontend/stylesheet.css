@@ -366,3 +366,53 @@ input[type="date"] {
   border-radius: var(--border-radius);
 }
 
+/* Append this to the bottom of stylesheet.css (after the stage 1, 2 and 3 additions) */
+
+/* undo the old italic grey style that was meant only for the "last sign in" column of the old project */
+td:last-child {
+  font-style: normal;
+  color: var(--text-color);
+}
+
+/* one box per quote, and per response form */
+.quote-box {
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+}
+.quote-box h3,
+.quote-box h4 {
+  margin-top: 0;
+}
+
+.counter {
+  background-color: #f1f3f5;
+  padding: var(--spacing-sm);
+  border-radius: var(--border-radius);
+}
+
+/* compact inputs inside the quote form tables */
+td input,
+td select {
+  width: 100%;
+  min-width: 70px;
+  max-width: 160px;
+  padding: 6px;
+  margin-bottom: 0;
+  font-size: 14px;
+}
+td input.x-desc {
+  max-width: 220px;
+}
+
+#anna-feedback {
+  display: block;
+  margin: var(--spacing-sm) 0;
+  font-size: 14px;
+}
+
+.detail textarea {
+  max-width: 100%;
+}
+

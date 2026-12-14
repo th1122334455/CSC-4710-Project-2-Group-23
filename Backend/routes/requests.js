@@ -3,6 +3,7 @@
 
 const express = require('express');
 const { query, transaction } = require('../db');
+const { loadRequestDetail } = require('../requestDetail');
 
 const router = express.Router();
 
@@ -148,7 +149,8 @@ router.get('/client/:clientID', async (req, res) => {
         `SELECT pr.requestID, pr.preferreddate, pr.address, pr.budget, pr.totalarea,
                 (SELECT COUNT(*) FROM Room r WHERE r.requestID = pr.requestID)  AS roomcount,
                 (SELECT COUNT(*) FROM Photos ph WHERE ph.requestID = pr.requestID) AS photocount,
-                EXISTS (SELECT 1 FROM ProjectRejection rj WHERE rj.requestID = pr.requestID) AS rejected
+                EXISTS (SELECT 1 FROM ProjectRejection rj WHERE rj.requestID = pr.requestID) AS rejected,
+                (SELECT q.status FROM Quote q WHERE q.requestID = pr.requestID ORDER BY q.quoteID DESC LIMIT 1) AS latestquotestatus
          FROM Project pr
          WHERE pr.clientID = ?
          ORDER BY pr.requestID DESC`,
@@ -157,35 +159,17 @@ router.get('/client/:clientID', async (req, res) => {
     res.json({ requests: rows });
 });
 
-// GET /requests/:id?clientID=...  -> one request with its rooms, photos and any rejection
+// GET /requests/:id?clientID=...  -> one request with rooms, photos, rejection, quotes and order
 router.get('/:id', async (req, res) => {
     const id = parseInt(req.params.id, 10);
     const clientID = parseInt(req.query.clientID, 10);
     if (!Number.isInteger(id) || !Number.isInteger(clientID)) {
         return res.status(400).json({ error: 'Invalid request or client id.' });
     }
+    const owner = await query('SELECT 1 FROM Project WHERE requestID = ? AND clientID = ?', [id, clientID]);
+    if (owner.length === 0) return res.status(404).json({ error: 'Request not found.' });
 
-    const projects = await query('SELECT * FROM Project WHERE requestID = ? AND clientID = ?', [id, clientID]);
-    if (projects.length === 0) return res.status(404).json({ error: 'Request not found.' });
-
-    const rooms = await query(
-        `SELECT r.roomNo, r.name, r.size, r.installationpreference, r.currentflooring, r.needsremoval,
-                p.name AS productname, p.unitprice, p.unit
-         FROM Room r
-         JOIN Product p ON p.productID = r.productID
-         WHERE r.requestID = ?
-         ORDER BY r.roomNo`,
-        [id]
-    );
-    const photos = await query('SELECT photoID, photodata FROM Photos WHERE requestID = ? ORDER BY photoID', [id]);
-    const rejections = await query('SELECT explanation FROM ProjectRejection WHERE requestID = ?', [id]);
-
-    res.json({
-        project: projects[0],
-        rooms: rooms,
-        photos: photos,
-        rejection: rejections.length > 0 ? rejections[0].explanation : null
-    });
+    res.json(await loadRequestDetail(id));
 });
 
 module.exports = router;
